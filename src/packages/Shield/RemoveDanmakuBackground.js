@@ -155,6 +155,10 @@ function removeDanmakuBackground() {
       .customBc-a275a7,
       [class*="customBc-"],
       .layout-Player-effect,
+      .DiamondsFansSvgaPlayerDom,
+      .AsideEffectPlayerDom,
+      .GiftEffect-box,
+      .mp4EffctPlayer,
       #js-spine-player,
       #js-svgaV1-player {
         display: none !important;
@@ -166,6 +170,7 @@ function removeDanmakuBackground() {
       .Barrage-userEnter,
       .Barrage-listItem.is-extendBarrage,
       #js-floatingbarrage-container,
+      .Barrage-topFloater,
       .Barrage-topFloaterList,
       .AiLiveSummaryBarrage {
         display: none !important;

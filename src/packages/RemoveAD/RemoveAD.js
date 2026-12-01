@@ -63,6 +63,8 @@ function applyBlockFloatAdStyle(enabled) {
         #js-player-dialog .GamePropShopWebviewWrap,
         #js-player-dialog .PendantActiveControl,
         #js-player-dialog .InteractPlayWithPanel,
+        #js-player-video-above .video-above,
+        .ActPayDialog,
         /* 弹幕栏顶部悬浮推广广告 */
         .aside-top-uspension-box,
         #js-player-asideTopSuspension,
@@ -170,6 +172,25 @@ function removeAD() {
     .werbungContainer__2sv7h,
     [class*="werbungContainer__"],
     .Search-Panel-Advert {
+        display: none!important;
+    }
+    /* 定制直播间巨型活动推广横幅与下方推广皮肤（安全排除播放器主容器） */
+    #root > .wm-general:not(:has(#js-player-main)):not(:has(.stage__D8VhO)),
+    #root > .bc-wrapper:not(:has(#js-player-main)):not(:has(.stage__D8VhO)),
+    .wm-general-wrapper:not(:has(#js-player-main)):not(:has(.stage__D8VhO)) {
+        display: none!important;
+    }
+    /* 顶部导航栏任务福利、客户端下载推广与活动横幅槽（保留首页/直播/分类/搜索/关注/历史/登录） */
+    #js-header .Header-taskentry-wrap,
+    #js-header .Header-download-wrap,
+    #js-header .HeaderNav,
+    #js-header .SupremeRightHeader,
+    .ChatBarrageCollect-tip.is-redPoint {
+        display: none!important;
+    }
+    /* 聊天区活动成就推广角标（保留正常用户聊天文字） */
+    #js-barrage-list img.Baby-image.is-achievement,
+    #js-barrage-list [data-achievementid] {
         display: none!important;
     }
     `);
