@@ -22,7 +22,7 @@ function ExpandTool_FullScreen_insertDom() {
         return;
     }
     let a = document.createElement("span");
-    a.innerHTML = '<label title="自动网页全屏"><input id="extool__fullscreen" type="checkbox">自动网页全屏</label><label title="自动最高画质"><input id="extool__highestvideoquality" type="checkbox">自动最高画质</label><label title="隐藏底部礼物栏"><input id="extool__hidegiftbar" type="checkbox">隐藏礼物栏</label><label title="屏蔽视频内及侧边栏浮窗广告与活动挂件（默认开启）"><input id="extool__blockfloatad" type="checkbox">屏蔽浮窗广告</label><label title="隐藏右侧在线榜/活跃榜/贵宾/钻粉榜并拉高弹幕区（默认开启）"><input id="extool__hiderank" type="checkbox">隐藏排行榜</label>';
+    a.innerHTML = '<label title="自动网页全屏"><input id="extool__fullscreen" type="checkbox">自动网页全屏</label><label title="自动最高画质"><input id="extool__highestvideoquality" type="checkbox">自动最高画质</label><label title="隐藏底部礼物栏"><input id="extool__hidegiftbar" type="checkbox">隐藏礼物栏</label><label title="屏蔽视频内及侧边栏浮窗广告与活动挂件（默认开启）"><input id="extool__blockfloatad" type="checkbox">屏蔽浮窗广告</label><label title="隐藏右侧榜单列表内容（保留顶部在线榜/贵宾/钻粉人数栏），默认开启"><input id="extool__hiderank" type="checkbox">隐藏排行榜</label>';
     b.insertBefore(a, b.childNodes[0] || null);
 }
 

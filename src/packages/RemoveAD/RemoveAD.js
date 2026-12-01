@@ -149,19 +149,43 @@ function applyHideRankStyle(enabled) {
     }
     if (enabled) {
         StyleHook_set("Ex_Style_HideRank", `
-        /* 隐藏右侧排行榜（在线榜/活跃榜/贵宾/钻粉及甜品叠塔活动条）并拉高弹幕区填满 */
+        /* 仅隐藏右侧排行榜列表内容（甜品叠塔横幅与 Top 榜单），保留顶部 40px 在线榜/活跃榜/贵宾/钻粉人数栏 */
+        .layout-Player-asideMainTop {
+            display: flex !important;
+            flex-direction: column !important;
+        }
         .layout-Player-rank {
-            display: none !important;
-            height: 0 !important;
-            min-height: 0 !important;
+            position: relative !important;
+            flex: 0 0 40px !important;
+            height: 40px !important;
+            min-height: 40px !important;
+            max-height: 40px !important;
             overflow: hidden !important;
         }
-        .layout-Player-asideMainTop .layout-Player-barrageStage,
+        .layout-Player-rank .ChatRank,
+        .layout-Player-rank .ChatRank-rankWraper,
+        .layout-Player-rank .ChatTabContainer {
+            height: 40px !important;
+            min-height: 40px !important;
+            max-height: 40px !important;
+            overflow: hidden !important;
+        }
+        .layout-Player-rank .ChatTabContainer-conWraper {
+            display: none !important;
+            height: 0 !important;
+            overflow: hidden !important;
+        }
+        .layout-Player-asideMainTop .layout-Player-barrageStage {
+            position: relative !important;
+            top: 0 !important;
+            flex: 1 1 auto !important;
+            height: auto !important;
+            min-height: 0 !important;
+        }
         .layout-Player-asideMainTop #js-player-barrage,
         .layout-Player-asideMainTop .Barrage {
             top: 0 !important;
             height: 100% !important;
-            flex: 1 1 auto !important;
         }
         `);
     } else {
@@ -237,17 +261,11 @@ function removeAD() {
     #js-room-top-banner {
         display: none!important;
     }
-    /*Live-Next 底部推广文案与广告容器（保留 #js-player-interactive-panel 容器避免误伤用户交互弹窗）*/
+    /*Live-Next 底部推广文案与广告容器（保留 #js-player-interactive-panel 及页面主滚动区 .wm-general / .bc-wrapper，避免退出网页全屏后页面无法上下滚动）*/
     .InteractABAd-signText,
     .werbungContainer__2sv7h,
     [class*="werbungContainer__"],
     .Search-Panel-Advert {
-        display: none!important;
-    }
-    /* 定制直播间巨型活动推广横幅与下方推广皮肤（安全排除播放器主容器） */
-    #root > .wm-general:not(:has(#js-player-main)):not(:has(.stage__D8VhO)),
-    #root > .bc-wrapper:not(:has(#js-player-main)):not(:has(.stage__D8VhO)),
-    .wm-general-wrapper:not(:has(#js-player-main)):not(:has(.stage__D8VhO)) {
         display: none!important;
     }
     /* 顶部导航栏任务福利、客户端下载推广与活动横幅槽（保留首页/直播/分类/搜索/关注/历史/登录） */

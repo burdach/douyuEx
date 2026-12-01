@@ -1,5 +1,5 @@
 // 全局变量及公共函数
-var curVersion = "2026.12.01.03";
+var curVersion = "2026.12.01.04";
 var exTimer = 0; // 总时钟句柄
 
 function extractRoomId() {
