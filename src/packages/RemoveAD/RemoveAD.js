@@ -16,13 +16,125 @@ function initPkg_RemoveAD() {
     }, 1000);
 }
 // .dy-ModalRadius-mask,dy-ModalRadius-wrap{display:none !important;}
+function getBlockFloatAdEnabled() {
+    try {
+        const ret = localStorage.getItem("ExSave_BlockFloatAd");
+        if (ret === null || ret === undefined) {
+            return true;
+        }
+        const parsed = JSON.parse(ret);
+        if (parsed && typeof parsed.enabled === "boolean") {
+            return parsed.enabled;
+        }
+    } catch (e) {}
+    return true;
+}
+
+function applyBlockFloatAdStyle(enabled) {
+    if (enabled) {
+        StyleHook_set("Ex_Style_BlockFloatAd", `
+        /* 直播间右侧悬浮活动挂件轮播（如主播营地、钻粉节、鱼乐盛典等，普通/网页全屏均生效） */
+        #js-room-activity,
+        .liveNextActivityCommonPendant,
+        .ActBase,
+        .ActPendantCarousel,
+        .widgetsItem__hmIdQ,
+        [class*="ActivityAnchorCamp"],
+        [class*="ActivityDiamond"],
+        [class*="liveNextActivity"],
+        /* 视频区右下角/悬浮下载卡片与游戏推广浮窗（如跃动小子、狂点妖妖灵等） */
+        #js-layout-fixed-right,
+        .xinghai__Q-64u,
+        .case__f4yex [class*="xinghai__"],
+        .IconCardAdBoundsBox,
+        #IconCardAdBounds,
+        .IconCardAdCard,
+        .IconCardAdCardBigNew,
+        .IconCardAd,
+        .CloseVideoPlayerAd,
+        .VideoAboveVivoAd,
+        .ScreenBannerAd,
+        .XinghaiAd,
+        /* 视频区内部推广/CPS/活动弹窗广告槽（保留 #js-player-dialog 本身与扩展按钮） */
+        #js-player-dialog .CPSDialog-container,
+        #js-player-dialog [data-sign-name="CaptureMomentAd"],
+        #js-player-dialog .CarnivalUserBoxWrap,
+        #js-player-dialog .LittleLuckyV2,
+        #js-player-dialog .GamePropShopWebviewWrap,
+        #js-player-dialog .PendantActiveControl,
+        #js-player-dialog .InteractPlayWithPanel,
+        /* 弹幕栏顶部悬浮推广广告 */
+        .aside-top-uspension-box,
+        #js-player-asideTopSuspension,
+        .sidebar__1GmLR [class*="advert__"],
+        /* 标题栏右侧悬浮推广角标与页角悬浮推广 */
+        .title__bZh27 [class*="activeContainer__"],
+        [class*="werbungText__"],
+        .LadderNav,
+        #js-bottom-right-recommendAd,
+        #js-bottom-right-cloudGame,
+        .bacpCommonKeFu,
+        .SharePanel,
+        .CommonShareToolkit,
+        .corner-ad-495ade,
+        [class*="corner-ad-"],
+        .recommendAD-54569e,
+        [class*="recommendAD-"],
+        .recommendApp-0e23eb,
+        [class*="recommendApp-"],
+        .recommendView-3e8b62,
+        [class*="recommendView-"],
+        .FloatAd,
+        [class*="FloatAd"],
+        [class*="floatAd"] {
+            display: none !important;
+        }
+        #js-player-asideMain {
+            top: 0 !important;
+        }
+        `);
+    } else {
+        StyleHook_remove("Ex_Style_BlockFloatAd");
+    }
+}
+
+function syncBlockFloatAdUI(enabled) {
+    const cb = document.getElementById("extool__blockfloatad");
+    if (cb) {
+        cb.checked = !!enabled;
+    }
+    if (typeof VideoToolbarMenu_syncBlockFloatAdUI === "function") {
+        VideoToolbarMenu_syncBlockFloatAdUI(!!enabled);
+    }
+}
+
+function setBlockFloatAdEnabled(enabled, options) {
+    const opts = options || {};
+    const state = !!enabled;
+    if (!opts.skipSave) {
+        try {
+            localStorage.setItem("ExSave_BlockFloatAd", JSON.stringify({ enabled: state }));
+        } catch (e) {}
+    }
+    applyBlockFloatAdStyle(state);
+    syncBlockFloatAdUI(state);
+    if (opts.showToast && typeof showMessage === "function") {
+        showMessage(state ? "已开启屏蔽浮窗广告" : "已关闭屏蔽浮窗广告", state ? "success" : "info");
+    }
+}
+
+function toggleBlockFloatAd(showToast) {
+    setBlockFloatAdEnabled(!getBlockFloatAdEnabled(), { showToast: showToast !== false });
+}
+
 function removeAD() {
+    applyBlockFloatAdStyle(getBlockFloatAdEnabled());
     StyleHook_set("Ex_Style_RemoveAD", `
-    .ScreenBannerAd,.XinghaiAd,.CustomGroupGuide,.FudaiGiftToolBarTips,.UserInfo-tryEnterHiddenLead,.BargainingKit,.AnchorPocketTips,.FishShopTip,.FollowGuide,#js-bottom-right-cloudGame,.CloudGameLink,.RoomText-icon-horn,.RoomText-list,.Search-ad,.RedEnvelopAd,.noHandlerAd-0566b9,.PcDiversion,.DropMenuList-ad,.DropPane-ad,.WXTipsBox,.igl_bg-b0724a,.closure-ab91fb,.VideoAboveVivoAd,.css-widgetWrapper-EdVVC,.watermark-442a18,[class*="watermark-"],.FollowGuide-FadeOut,.MatchSystemChatRoomEntry-roomTabs,.FansMedalDialog-normal,.GameLauncher,.recommendAD-54569e,[class*="recommendAD-"],.recommendApp-0e23eb,[class*="recommendApp-"],.Title-ad,.Bottom-ad,.SignBarrage,.corner-ad-495ade,[class*="corner-ad-"],.SignBaseComponent-sign-ad,.SuperFansBubble,.is-noLogin,.PlayerToolbar-signCont,#js-widget,.Frawdroom,.HeaderGif-right,.HeaderGif-left,.liveos-workspace{display:none !important;}
+    .CustomGroupGuide,.FudaiGiftToolBarTips,.UserInfo-tryEnterHiddenLead,.BargainingKit,.AnchorPocketTips,.FishShopTip,.FollowGuide,.CloudGameLink,.RoomText-icon-horn,.RoomText-list,.Search-ad,.RedEnvelopAd,.noHandlerAd-0566b9,.PcDiversion,.DropMenuList-ad,.DropPane-ad,.WXTipsBox,.igl_bg-b0724a,.closure-ab91fb,.css-widgetWrapper-EdVVC,.watermark-442a18,[class*="watermark-"],.FollowGuide-FadeOut,.MatchSystemChatRoomEntry-roomTabs,.FansMedalDialog-normal,.GameLauncher,.Title-ad,.Bottom-ad,.SignBarrage,.SignBaseComponent-sign-ad,.SuperFansBubble,.is-noLogin,.PlayerToolbar-signCont,#js-widget,.Frawdroom,.HeaderGif-right,.HeaderGif-left,.liveos-workspace{display:none !important;}
     .Barrage-topFloater{z-index:999}
     .danmuAuthor-3d7b4a, .danmuContent-25f266{overflow: initial}
     .BattleShipTips{display:none !important;}
-    .LastLiveTime,.recommendView-3e8b62{display:none !important;}
+    .LastLiveTime{display:none !important;}
     .TurntableLottery-actTips{display:none !important;}
     .feedback-e27241{display:none !important;}
     .FansMedalEnter-maxFlag{display:none !important;}
@@ -44,49 +156,13 @@ function removeAD() {
 
     /*恢复emoji彩色 chrome加粗情况下emoji会变灰，需要找一个fontweight起始值在500的字体库才可以兼容*/
 
-    /*右侧分享*/
-    .SharePanel,.CommonShareToolkit{
-        display: none!important;
-    }
     /*去除还在电脑面前的mask*/
     .mask1-63237a,.mask2-a8df6e,.panel1-1484c9,.panel2-5ece0e{
-        display: none!important;
-    }
-    /*左侧悬浮二维码广告*/
-    .IconCardAdCard{
-        display: none!important;
-    }
-    /*视频右侧的游戏手柄按钮AD*/
-    .IconCardAd {
-        display: none!important;
-    }
-    /*视频区视频广告*/
-    .CloseVideoPlayerAd,.IconCardAdBoundsBox{
         display: none!important;
     }
     /*直播间顶部广告*/
     .room-top-banner-box,
     #js-room-top-banner {
-        display: none!important;
-    }
-    /*直播间右侧广告*/
-    .LadderNav,
-    #js-layout-fixed-right {
-        display: none!important;
-    }
-    #js-bottom-right-recommendAd {
-        display: none!important;
-    }
-    /*弹幕框顶部广告*/
-    .aside-top-uspension-box,
-    #js-player-asideTopSuspension {
-        display: none!important;
-    }
-    #js-player-asideMain {
-        top: 0!important;
-    }
-    /*右下角联系客服*/
-    .bacpCommonKeFu {
         display: none!important;
     }
     /*Live-Next 底部推广文案与广告容器（保留 #js-player-interactive-panel 容器避免误伤用户交互弹窗）*/
