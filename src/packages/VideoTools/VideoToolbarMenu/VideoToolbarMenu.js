@@ -58,6 +58,13 @@ function VideoToolbarMenu_insertDom() {
                     <span class="vtoolbar-menu__switch-thumb"></span>
                 </span>
             </button>
+            <button type="button" class="vtoolbar-menu__item" id="vtoolbar-menu-hide-rank" role="menuitem">
+                <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_iconHideRank}</span>
+                <span class="vtoolbar-menu__item-label">隐藏排行榜</span>
+                <span class="vtoolbar-menu__switch" id="vtoolbar-hide-rank-switch" aria-hidden="true">
+                    <span class="vtoolbar-menu__switch-thumb"></span>
+                </span>
+            </button>
             <div class="vtoolbar-menu__divider" role="separator"></div>
             <button type="button" class="vtoolbar-menu__item" id="vtoolbar-menu-expanel" role="menuitem">
                 <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_pokeballSvg}</span>
@@ -86,6 +93,18 @@ function VideoToolbarMenu_syncHideGiftBarUI(isHidden) {
 
 function VideoToolbarMenu_syncBlockFloatAdUI(isEnabled) {
     const switchEl = document.getElementById("vtoolbar-block-floatad-switch");
+    if (!switchEl) {
+        return;
+    }
+    if (isEnabled) {
+        switchEl.classList.add("is-on");
+    } else {
+        switchEl.classList.remove("is-on");
+    }
+}
+
+function VideoToolbarMenu_syncHideRankUI(isEnabled) {
+    const switchEl = document.getElementById("vtoolbar-hide-rank-switch");
     if (!switchEl) {
         return;
     }
@@ -161,6 +180,7 @@ function VideoToolbarMenu_bindEvents() {
     const enhancedPipBtn = document.getElementById("vtoolbar-menu-enhanced-pip");
     const hideGiftBarBtn = document.getElementById("vtoolbar-menu-hide-giftbar");
     const blockFloatAdBtn = document.getElementById("vtoolbar-menu-block-floatad");
+    const hideRankBtn = document.getElementById("vtoolbar-menu-hide-rank");
     const expanelBtn = document.getElementById("vtoolbar-menu-expanel");
 
     VideoToolbarMenu_bindHoverTarget(trigger, true);
@@ -223,6 +243,18 @@ function VideoToolbarMenu_bindEvents() {
         });
         if (typeof getBlockFloatAdEnabled === "function") {
             VideoToolbarMenu_syncBlockFloatAdUI(getBlockFloatAdEnabled());
+        }
+    }
+
+    if (hideRankBtn) {
+        hideRankBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (typeof toggleHideRank === "function") {
+                toggleHideRank(true);
+            }
+        });
+        if (typeof getHideRankEnabled === "function") {
+            VideoToolbarMenu_syncHideRankUI(getHideRankEnabled());
         }
     }
 

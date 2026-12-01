@@ -129,8 +129,78 @@ function toggleBlockFloatAd(showToast) {
     setBlockFloatAdEnabled(!getBlockFloatAdEnabled(), { showToast: showToast !== false });
 }
 
+function getHideRankEnabled() {
+    try {
+        const ret = localStorage.getItem("ExSave_HideRank");
+        if (ret === null || ret === undefined) {
+            return true;
+        }
+        const parsed = JSON.parse(ret);
+        if (parsed && typeof parsed.enabled === "boolean") {
+            return parsed.enabled;
+        }
+    } catch (e) {}
+    return true;
+}
+
+function applyHideRankStyle(enabled) {
+    if (document.body) {
+        document.body.classList.toggle("ex-hide-rank", !!enabled);
+    }
+    if (enabled) {
+        StyleHook_set("Ex_Style_HideRank", `
+        /* 隐藏右侧排行榜（在线榜/活跃榜/贵宾/钻粉及甜品叠塔活动条）并拉高弹幕区填满 */
+        .layout-Player-rank {
+            display: none !important;
+            height: 0 !important;
+            min-height: 0 !important;
+            overflow: hidden !important;
+        }
+        .layout-Player-asideMainTop .layout-Player-barrageStage,
+        .layout-Player-asideMainTop #js-player-barrage,
+        .layout-Player-asideMainTop .Barrage {
+            top: 0 !important;
+            height: 100% !important;
+            flex: 1 1 auto !important;
+        }
+        `);
+    } else {
+        StyleHook_remove("Ex_Style_HideRank");
+    }
+}
+
+function syncHideRankUI(enabled) {
+    const cb = document.getElementById("extool__hiderank");
+    if (cb) {
+        cb.checked = !!enabled;
+    }
+    if (typeof VideoToolbarMenu_syncHideRankUI === "function") {
+        VideoToolbarMenu_syncHideRankUI(!!enabled);
+    }
+}
+
+function setHideRankEnabled(enabled, options) {
+    const opts = options || {};
+    const state = !!enabled;
+    if (!opts.skipSave) {
+        try {
+            localStorage.setItem("ExSave_HideRank", JSON.stringify({ enabled: state }));
+        } catch (e) {}
+    }
+    applyHideRankStyle(state);
+    syncHideRankUI(state);
+    if (opts.showToast && typeof showMessage === "function") {
+        showMessage(state ? "已开启隐藏排行榜（弹幕区已拉高）" : "已关闭隐藏排行榜", state ? "success" : "info");
+    }
+}
+
+function toggleHideRank(showToast) {
+    setHideRankEnabled(!getHideRankEnabled(), { showToast: showToast !== false });
+}
+
 function removeAD() {
     applyBlockFloatAdStyle(getBlockFloatAdEnabled());
+    applyHideRankStyle(getHideRankEnabled());
     StyleHook_set("Ex_Style_RemoveAD", `
     .CustomGroupGuide,.FudaiGiftToolBarTips,.UserInfo-tryEnterHiddenLead,.BargainingKit,.AnchorPocketTips,.FishShopTip,.FollowGuide,.CloudGameLink,.RoomText-icon-horn,.RoomText-list,.Search-ad,.RedEnvelopAd,.noHandlerAd-0566b9,.PcDiversion,.DropMenuList-ad,.DropPane-ad,.WXTipsBox,.igl_bg-b0724a,.closure-ab91fb,.css-widgetWrapper-EdVVC,.watermark-442a18,[class*="watermark-"],.FollowGuide-FadeOut,.MatchSystemChatRoomEntry-roomTabs,.FansMedalDialog-normal,.GameLauncher,.Title-ad,.Bottom-ad,.SignBarrage,.SignBaseComponent-sign-ad,.SuperFansBubble,.is-noLogin,.PlayerToolbar-signCont,#js-widget,.Frawdroom,.HeaderGif-right,.HeaderGif-left,.liveos-workspace{display:none !important;}
     .Barrage-topFloater{z-index:999}
@@ -188,9 +258,11 @@ function removeAD() {
     .ChatBarrageCollect-tip.is-redPoint {
         display: none!important;
     }
-    /* 聊天区活动成就推广角标（保留正常用户聊天文字） */
+    /* 聊天区活动成就推广角标（保留正常用户聊天文字）及钻粉榜活动横幅 */
     #js-barrage-list img.Baby-image.is-achievement,
-    #js-barrage-list [data-achievementid] {
+    #js-barrage-list [data-achievementid],
+    .DfsRankGivingActBanner,
+    .DiamondsFansRankContainer-skinbg {
         display: none!important;
     }
     `);

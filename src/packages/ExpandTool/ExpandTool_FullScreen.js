@@ -8,10 +8,12 @@ function initPkg_ExpandTool_FullScreen() {
     ExpandTool_HighestVideoQuality_insertFunc();
     ExpandTool_HideGiftBar_insertFunc();
     ExpandTool_BlockFloatAd_insertFunc();
+    ExpandTool_HideRank_insertFunc();
     initPkg_ExpandTool_FullScreen_Set();
     initPkg_ExpandTool_HighestVideoQuality_Set();
     initPkg_ExpandTool_HideGiftBar_Set();
     initPkg_ExpandTool_BlockFloatAd_Set();
+    initPkg_ExpandTool_HideRank_Set();
 }
 
 function ExpandTool_FullScreen_insertDom() {
@@ -20,7 +22,7 @@ function ExpandTool_FullScreen_insertDom() {
         return;
     }
     let a = document.createElement("span");
-    a.innerHTML = '<label title="自动网页全屏"><input id="extool__fullscreen" type="checkbox">自动网页全屏</label><label title="自动最高画质"><input id="extool__highestvideoquality" type="checkbox">自动最高画质</label><label title="隐藏底部礼物栏"><input id="extool__hidegiftbar" type="checkbox">隐藏礼物栏</label><label title="屏蔽视频内及侧边栏浮窗广告与活动挂件（默认开启）"><input id="extool__blockfloatad" type="checkbox">屏蔽浮窗广告</label>';
+    a.innerHTML = '<label title="自动网页全屏"><input id="extool__fullscreen" type="checkbox">自动网页全屏</label><label title="自动最高画质"><input id="extool__highestvideoquality" type="checkbox">自动最高画质</label><label title="隐藏底部礼物栏"><input id="extool__hidegiftbar" type="checkbox">隐藏礼物栏</label><label title="屏蔽视频内及侧边栏浮窗广告与活动挂件（默认开启）"><input id="extool__blockfloatad" type="checkbox">屏蔽浮窗广告</label><label title="隐藏右侧在线榜/活跃榜/贵宾/钻粉榜并拉高弹幕区（默认开启）"><input id="extool__hiderank" type="checkbox">隐藏排行榜</label>';
     b.insertBefore(a, b.childNodes[0] || null);
 }
 
@@ -108,6 +110,23 @@ function initPkg_ExpandTool_BlockFloatAd_Set() {
     const el = document.getElementById("extool__blockfloatad");
     if (!el) return;
     el.checked = typeof getBlockFloatAdEnabled === "function" ? getBlockFloatAdEnabled() : true;
+}
+
+function ExpandTool_HideRank_insertFunc() {
+    const el = document.getElementById("extool__hiderank");
+    if (!el) return;
+    el.addEventListener("change", function() {
+        const enabled = !!el.checked;
+        if (typeof setHideRankEnabled === "function") {
+            setHideRankEnabled(enabled, { showToast: true });
+        }
+    });
+}
+
+function initPkg_ExpandTool_HideRank_Set() {
+    const el = document.getElementById("extool__hiderank");
+    if (!el) return;
+    el.checked = typeof getHideRankEnabled === "function" ? getHideRankEnabled() : true;
 }
 
 function isWebFullscreenActive() {
