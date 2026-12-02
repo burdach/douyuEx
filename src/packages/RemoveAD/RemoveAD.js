@@ -17,6 +17,8 @@ function initPkg_RemoveAD() {
 }
 // .dy-ModalRadius-mask,dy-ModalRadius-wrap{display:none !important;}
 function getBlockFloatAdEnabled() {
+    const roomSetting = RoomLayout_getToggle("blockFloatAd");
+    if (roomSetting !== undefined) return roomSetting;
     try {
         const ret = localStorage.getItem("ExSave_BlockFloatAd");
         if (ret === null || ret === undefined) {
@@ -113,7 +115,7 @@ function syncBlockFloatAdUI(enabled) {
 function setBlockFloatAdEnabled(enabled, options) {
     const opts = options || {};
     const state = !!enabled;
-    if (!opts.skipSave) {
+    if (!opts.skipSave && !RoomLayout_saveToggle("blockFloatAd", state)) {
         try {
             localStorage.setItem("ExSave_BlockFloatAd", JSON.stringify({ enabled: state }));
         } catch (e) {}
@@ -130,6 +132,8 @@ function toggleBlockFloatAd(showToast) {
 }
 
 function getHideRankEnabled() {
+    const roomSetting = RoomLayout_getToggle("hideRank");
+    if (roomSetting !== undefined) return roomSetting;
     try {
         const ret = localStorage.getItem("ExSave_HideRank");
         if (ret === null || ret === undefined) {
@@ -206,7 +210,7 @@ function syncHideRankUI(enabled) {
 function setHideRankEnabled(enabled, options) {
     const opts = options || {};
     const state = !!enabled;
-    if (!opts.skipSave) {
+    if (!opts.skipSave && !RoomLayout_saveToggle("hideRank", state)) {
         try {
             localStorage.setItem("ExSave_HideRank", JSON.stringify({ enabled: state }));
         } catch (e) {}

@@ -14,7 +14,9 @@ function saveData_Refresh() {
 			status: refresh_BarrageFrame_getStatus(),
 		},
 		video: {
-			status: refresh_Video_getStatus(),
+			status: RoomLayout_getToggle("hideGiftBar") === undefined
+				? refresh_Video_getStatus()
+				: getSavedRefreshVideoStatus(),
 		},
 		barrage: {
 			status: refresh_Barrage_getStatus(),

@@ -10,7 +10,7 @@ function initPkg_VideoTools_VideoRecall_Func() {
     }
 
     VideoRecall_keydownHandler = (e) => {
-        if (isInput) return;
+        if (isInput || e.target?.classList?.contains("ex-room-chat-resize")) return;
         if (e.target && (e.target.isContentEditable || /^(input|textarea)$/i.test(e.target.tagName))) return;
         if (e.keyCode != 37 && e.keyCode != 39 && e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
         const video = typeof VideoTools_getVideoNode === "function"

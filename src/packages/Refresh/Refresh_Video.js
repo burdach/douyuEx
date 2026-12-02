@@ -220,7 +220,7 @@ function setRefreshVideoHidden(hidden, options) {
 
     Refresh_Video_syncAllUI(!!opts.animate);
 
-    if (!opts.skipSave && typeof saveData_Refresh === "function") {
+    if (!opts.skipSave && !RoomLayout_saveToggle("hideGiftBar", refresh_Video_isHidden)) {
         saveData_Refresh();
     }
     if (typeof resizeWindow === "function") {
@@ -256,16 +256,20 @@ function refresh_Video_getStatus() {
     return false;
 }
 
-function initPkg_Refresh_Video_Set() {
-    let ret = localStorage.getItem("ExSave_Refresh");
-    if (ret != null) {
-        try {
-            let retJson = JSON.parse(ret);
-            if (retJson && retJson.video && retJson.video.status === true) {
-                setRefreshVideoHidden(true, { animate: false, skipSave: true });
-            }
-        } catch (e) {}
+function getSavedRefreshVideoStatus() {
+    try {
+        return JSON.parse(localStorage.getItem("ExSave_Refresh"))?.video?.status === true;
+    } catch (e) {
+        return false;
     }
+}
+
+function getRefreshVideoPreference() {
+    return RoomLayout_getToggle("hideGiftBar") ?? getSavedRefreshVideoStatus();
+}
+
+function initPkg_Refresh_Video_Set() {
+    if (getRefreshVideoPreference()) setRefreshVideoHidden(true, { skipSave: true });
 }
 
 function refresh_Video_setStyle() {

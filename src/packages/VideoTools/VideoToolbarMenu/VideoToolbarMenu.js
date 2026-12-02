@@ -20,6 +20,13 @@ function VideoToolbarMenu_insertDom() {
             ${VideoToolbarMenu_pokeballSvg}
         </button>
         <div class="vtoolbar-menu__dropdown" role="menu" aria-label="DouyuEx Ver${ver}">
+            <div class="vtoolbar-menu__items">
+            <div class="vtoolbar-menu__layouts" role="group" aria-label="直播间布局">
+                ${Object.entries(RoomLayout_presets).map(([key, preset]) => `
+                    <button type="button" role="menuitemradio" aria-checked="false" data-room-layout="${key}">${preset.label}</button>
+                `).join("")}
+            </div>
+            <div class="vtoolbar-menu__divider" role="separator"></div>
             <button type="button" class="vtoolbar-menu__item" id="vtoolbar-menu-joysound" role="menuitem">
                 <span class="vtoolbar-menu__item-icon" id="vtoolbar-joysound-icon"></span>
                 <span class="vtoolbar-menu__item-label">Joysound 音效</span>
@@ -70,10 +77,11 @@ function VideoToolbarMenu_insertDom() {
                 <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_pokeballSvg}</span>
                 <span class="vtoolbar-menu__item-label">DouyuEx 工具条</span>
             </button>
+            </div>
         </div>
         <div class="vtoolbar-menu__filter-host" id="ex-vtoolbar-filter-host"></div>
     `;
-    const toolbar = getValidDom([".right-17e251", ".right-e7ea5d", '#js-player-controlbar [class*="right-"]']);
+    const toolbar = VideoTools_getControlbarRight();
     if (toolbar) {
         toolbar.insertBefore(root, toolbar.childNodes[0] || null);
     }
@@ -186,6 +194,17 @@ function VideoToolbarMenu_bindEvents() {
     VideoToolbarMenu_bindHoverTarget(trigger, true);
     VideoToolbarMenu_bindHoverTarget(dropdown, false);
     VideoToolbarMenu_bindHoverTarget(filterHost, false);
+    trigger.addEventListener("click", (event) => {
+        event.stopPropagation();
+        VideoToolbarMenu_open();
+    });
+    root.querySelectorAll("[data-room-layout]").forEach((button) => {
+        button.addEventListener("click", (event) => {
+            event.stopPropagation();
+            RoomLayout_selectPreset(button.dataset.roomLayout);
+        });
+    });
+    RoomLayout_syncMenu();
 
     if (filterBtn) {
         filterBtn.addEventListener("click", (e) => {
@@ -282,12 +301,19 @@ function VideoToolbarMenu_open() {
     if (!root) {
         return;
     }
-    VideoToolbarMenu_isOpen = true;
-    root.classList.add("is-open");
     const trigger = root.querySelector(".vtoolbar-menu__trigger");
     if (trigger) {
+        const rect = trigger.getBoundingClientRect();
+        const headerBottom = document.getElementById("js-header")?.getBoundingClientRect().bottom ?? 0;
+        const roomAbove = rect.top - Math.max(8, headerBottom) - 28;
+        const roomBelow = window.innerHeight - rect.bottom - 36;
+        const openBelow = roomAbove < 160 && roomBelow > roomAbove;
+        root.classList.toggle("is-below", openBelow);
+        root.style.setProperty("--ex-vtoolbar-menu-max-height", `${Math.max(80, openBelow ? roomBelow : roomAbove)}px`);
         trigger.setAttribute("aria-expanded", "true");
     }
+    VideoToolbarMenu_isOpen = true;
+    root.classList.add("is-open");
 }
 
 function VideoToolbarMenu_close() {

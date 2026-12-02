@@ -120,6 +120,62 @@
     pointer-events: none;
 }
 
+#ex-vtoolbar-menu.is-below .vtoolbar-menu__dropdown {
+    top: calc(100% + 18px);
+    bottom: auto;
+}
+
+#ex-vtoolbar-menu.is-below .vtoolbar-menu__dropdown::before {
+    top: auto;
+    bottom: 100%;
+}
+
+#ex-vtoolbar-menu.is-below .vtoolbar-menu__dropdown::after {
+    top: -7px;
+    bottom: auto;
+    transform: translateX(-50%) rotate(225deg);
+}
+
+.vtoolbar-menu__items {
+    max-height: var(--ex-vtoolbar-menu-max-height, 360px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.vtoolbar-menu__layouts {
+    display: flex;
+    gap: 3px;
+    padding: 4px;
+}
+
+.vtoolbar-menu__layouts button {
+    flex: 1;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 5px 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    font-size: 12px;
+    line-height: 18px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.vtoolbar-menu__layouts button:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.vtoolbar-menu__layouts button[aria-checked="true"] {
+    border-color: #ff7700;
+    color: #ffd4ae;
+}
+
+.vtoolbar-menu__layouts button:focus-visible {
+    outline: 2px solid #ff7700;
+    outline-offset: -2px;
+}
+
 .vtoolbar-menu__item {
     display: flex;
     align-items: center;

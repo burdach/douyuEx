@@ -54,7 +54,12 @@
     vertical-align: middle;
 }
 
-.top-0-important {
+.ex-barrage-frame-expanded .layout-Player-rank,
+.ex-barrage-frame-expanded #js-room-activity {
+    display: none !important;
+}
+
+.ex-barrage-frame-expanded .Barrage {
     top: 0 !important;
 }
 

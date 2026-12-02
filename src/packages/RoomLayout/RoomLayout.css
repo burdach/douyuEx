@@ -1,0 +1,43 @@
+.ex-room-chat-sized > .ex-room-chat-sidebar {
+    width: var(--ex-room-chat-width) !important;
+    min-width: var(--ex-room-chat-width) !important;
+    max-width: var(--ex-room-chat-width) !important;
+}
+
+.ex-room-chat-sized > #js-player-main,
+.ex-room-chat-sized > #js-player-main > [class*="player__"] {
+    min-width: 0 !important;
+}
+
+/* Live-Next reserves space with a margin when the sidebar is out of the flex flow. */
+.ex-room-chat-sized[style*="--ex-room-chat-gap"] > #js-player-main {
+    margin-right: calc(var(--ex-room-chat-width) + var(--ex-room-chat-gap)) !important;
+}
+
+.ex-room-chat-resize {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 8px;
+    z-index: 4;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+}
+
+.ex-room-chat-resize::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    border-radius: 2px;
+    background: #ff7700;
+    opacity: 0;
+}
+
+.ex-room-chat-resize:hover::before,
+.ex-room-chat-resize:focus-visible::before,
+.ex-room-chat-resize.is-dragging::before {
+    opacity: 1;
+}

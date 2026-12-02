@@ -79,20 +79,7 @@ function ExpandTool_HideGiftBar_insertFunc() {
 
 function initPkg_ExpandTool_HideGiftBar_Set() {
     const el = document.getElementById("extool__hidegiftbar");
-    if (!el) return;
-    if (typeof refresh_Video_getStatus === "function" && refresh_Video_getStatus()) {
-        el.checked = true;
-        return;
-    }
-    let ret = localStorage.getItem("ExSave_Refresh");
-    if (ret != null) {
-        try {
-            let retJson = JSON.parse(ret);
-            if (retJson && retJson.video && retJson.video.status === true) {
-                el.checked = true;
-            }
-        } catch (e) {}
-    }
+    if (el) el.checked = getRefreshVideoPreference();
 }
 
 function ExpandTool_BlockFloatAd_insertFunc() {
